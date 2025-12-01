@@ -18,7 +18,7 @@ import {
   Instagram
 } from 'lucide-react';
 
-// --- Types ---
+
 type ViewState = 'home' | 'about' | 'education' | 'hobbies' | 'contact';
 
 export default function App() {
@@ -30,14 +30,14 @@ export default function App() {
     setIsLoaded(true);
   }, []);
 
-  // Helper to change view
+  
   const navigateTo = (view: ViewState) => {
     setCurrentView(view);
     setIsMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // --- Custom CSS for Animations ---
+ 
   const customStyles = `
     @keyframes float {
       0% { transform: translateY(0px); }
@@ -56,7 +56,7 @@ export default function App() {
     }
   `;
 
-  // --- Components ---
+  
 
   const HomeSection = () => (
     <div className="flex flex-col items-center justify-center flex-grow py-20 px-4 text-center space-y-8 animate-fade-scale">
@@ -122,10 +122,10 @@ export default function App() {
 
         <div className="bg-white/95 backdrop-blur-sm shadow-2xl shadow-cyan-500/20 rounded-3xl p-8 md:p-12 max-w-3xl w-full border-t-[12px] border-[#00B4D8] relative overflow-hidden">
           
-          {/* Decorative Elements */}
+          
           <div className="absolute top-0 right-0 w-32 h-32 bg-[#00B4D8]/5 rounded-bl-full -z-10"></div>
           
-          {/* Profile Header */}
+          
           <div className="flex flex-col md:flex-row items-center gap-8 mb-10">
             <div className="relative">
               <div className="absolute inset-0 bg-[#00B4D8] rounded-full blur-md opacity-50 animate-pulse"></div>
@@ -150,7 +150,7 @@ export default function App() {
             </div>
           </div>
 
-          {/* Tabs */}
+          
           <div className="flex p-1 bg-gray-100/80 rounded-xl mb-8 relative">
             {["intro", "background", "dream"].map((tab) => (
                <button
@@ -167,7 +167,7 @@ export default function App() {
             ))}
           </div>
 
-          {/* Tab Content */}
+          
           <div className="bg-[#F0FAFC] p-8 rounded-2xl min-h-[180px] shadow-inner border border-[#00B4D8]/10 transition-all duration-500">
             {activeTab === "intro" && (
               <div className="space-y-4 animate-fade-scale">
@@ -352,7 +352,7 @@ export default function App() {
   );
 
   const ContactSection = () => {
-    // 1. Local State for contact form
+    
     const [formData, setFormData] = useState({
       name: '',
       phone: '',
@@ -363,7 +363,7 @@ export default function App() {
     const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
     const [copied, setCopied] = useState('');
 
-    // 2. Handlers
+    
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       const { name, value } = e.target;
       setFormData(prev => ({ ...prev, [name]: value }));
@@ -372,7 +372,7 @@ export default function App() {
     const handleSubmit = async (e: React.FormEvent) => {
       e.preventDefault();
       setStatus('loading');
-      // Simulate network request
+      
       setTimeout(() => {
         setStatus('success');
         setFormData({ name: '', phone: '', email: '', message: '' });
@@ -399,7 +399,7 @@ export default function App() {
     return (
       <div className="flex-grow flex flex-col items-center justify-center p-4 md:p-8 animate-fade-scale">
         
-        {/* Back Button */}
+        
         <div className="w-full max-w-[1200px] mb-6">
           <button 
             onClick={() => navigateTo('home')}
@@ -409,13 +409,13 @@ export default function App() {
           </button>
         </div>
 
-        {/* Glass Card */}
+       
         <div className="bg-white/70 backdrop-blur-xl border border-white/50 rounded-[2rem] shadow-2xl shadow-cyan-900/10 flex flex-col lg:flex-row overflow-hidden max-w-[1200px] w-full min-h-[600px]">
 
-          {/* LEFT PANEL: Contact Info */}
+          
           <div className="w-full lg:w-5/12 bg-slate-900 text-white p-10 lg:p-14 flex flex-col justify-between relative overflow-hidden">
             
-            {/* Subtle Texture Overlay */}
+            
             <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0)', backgroundSize: '24px 24px' }}></div>
             
             <div className="relative z-10">
@@ -426,7 +426,7 @@ export default function App() {
 
               <div className="space-y-6">
                 
-                {/* School Email Item (Clickable) */}
+                
                 <button 
                   onClick={() => handleCopy('akaparato@gbox.ncf.edu.ph', 'school_email')}
                   className="w-full text-left group flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all cursor-pointer relative"
@@ -441,7 +441,7 @@ export default function App() {
                   {copied === 'school_email' && <span className="absolute right-4 text-xs text-green-400 font-bold animate-pulse">Copied!</span>}
                 </button>
 
-                {/* Personal Email Item (Clickable) */}
+                
                 <button 
                   onClick={() => handleCopy('akathleneparato@gmail.com', 'personal_email')}
                   className="w-full text-left group flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all cursor-pointer relative"
@@ -456,7 +456,7 @@ export default function App() {
                   {copied === 'personal_email' && <span className="absolute right-4 text-xs text-green-400 font-bold animate-pulse">Copied!</span>}
                 </button>
 
-                {/* Phone Item (Clickable) */}
+                
                 <button 
                   onClick={() => handleCopy('0954-239-9259', 'phone')}
                   className="w-full text-left group flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all cursor-pointer relative"
@@ -474,11 +474,11 @@ export default function App() {
               </div>
             </div>
 
-            {/* Footer / Socials - ADDED FACEBOOK HERE */}
+            
             <div className="relative z-10 mt-12">
                <h3 className="text-xs font-bold tracking-wider mb-4 opacity-50 uppercase">Follow Me</h3>
                <div className="flex gap-4">
-                  {/* FACEBOOK BUTTON */}
+                  
                   <a 
                     href="https://www.facebook.com/" 
                     target="_blank" 
@@ -488,7 +488,6 @@ export default function App() {
                     <Facebook size={20} />
                   </a>
 
-                  {/* INSTAGRAM BUTTON */}
                   <a 
                     href="https://www.instagram.com/" 
                     target="_blank" 
@@ -501,11 +500,11 @@ export default function App() {
             </div>
           </div>
 
-          {/* RIGHT PANEL: Form or Success State */}
+          
           <div className="w-full lg:w-7/12 p-10 lg:p-16 flex flex-col justify-center bg-white relative">
             
             {status === 'success' ? (
-              // --- SUCCESS VIEW ---
+              
               <div className="flex flex-col items-center justify-center text-center h-full animate-[fadeIn_0.5s_ease-out]">
                 <div className="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-6 animate-[bounce_1s_infinite]">
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-12 h-12 text-green-500">
@@ -523,11 +522,11 @@ export default function App() {
                 </button>
               </div>
             ) : (
-              // --- FORM VIEW ---
+              
               <form onSubmit={handleSubmit} className="space-y-8 w-full">
                  <h2 className="text-2xl font-bold text-slate-800">Send a Message</h2>
                 
-                {/* Name & Phone Grid */}
+                
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="relative group">
                     <input
@@ -561,7 +560,6 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Email Input */}
                 <div className="relative group">
                   <input
                     type="email"
@@ -578,7 +576,7 @@ export default function App() {
                   </label>
                 </div>
 
-                {/* Message Input */}
+                
                 <div className="relative group">
                   <textarea
                     name="message"
@@ -595,7 +593,7 @@ export default function App() {
                   </label>
                 </div>
 
-                {/* Submit Button */}
+                
                 <button
                   type="submit"
                   disabled={status === 'loading'}
@@ -632,7 +630,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#90E0EF] font-sans selection:bg-[#00B4D8] selection:text-white overflow-x-hidden">
       <style>{customStyles}</style>
 
-      {/* Header */}
+     
       <header className="sticky top-0 z-50 flex flex-col md:flex-row justify-between items-center bg-[#00B4D8]/95 backdrop-blur-sm px-6 py-4 shadow-xl shadow-cyan-900/10 transition-all">
         <div className="w-full md:w-auto flex items-center justify-between mb-2 md:mb-0">
           <div className="flex items-center gap-3 cursor-pointer group" onClick={() => navigateTo('home')}>
@@ -651,7 +649,7 @@ export default function App() {
             </span>
           </div>
           
-          {/* Mobile Menu Toggle */}
+          
           <button 
             className="md:hidden text-white hover:bg-white/20 p-2 rounded-full transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -660,7 +658,7 @@ export default function App() {
           </button>
         </div>
         
-        {/* Desktop Nav */}
+        
         <nav className="hidden md:flex gap-2 text-white font-medium bg-black/10 p-1 rounded-full">
           {['Home', 'About', 'Education', 'Hobbies', 'Contact'].map((item) => {
             const view = item.toLowerCase() as ViewState;
@@ -681,7 +679,7 @@ export default function App() {
           })}
         </nav>
 
-        {/* Mobile Nav */}
+        
         <div className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'} w-full`}>
            <nav className="flex flex-col w-full gap-2 text-white font-medium mt-4 pb-2 text-center border-t border-white/20 pt-4">
             {['Home', 'About', 'Education', 'Hobbies', 'Contact'].map((item) => {
@@ -700,7 +698,7 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Content Area */}
+      
       <main className="flex-grow flex flex-col">
         {currentView === 'home' && <HomeSection />}
         {currentView === 'about' && <AboutSection />}
@@ -709,7 +707,6 @@ export default function App() {
         {currentView === 'contact' && <ContactSection />}
       </main>
 
-      {/* Footer */}
       <footer className="bg-[#00B4D8] text-white text-center py-6 mt-auto shadow-inner shadow-black/10">
         <p className="font-medium flex items-center justify-center gap-2">
            Made with <Heart size={16} className="fill-white text-white" /> by Angel Kathlene &copy; 2025

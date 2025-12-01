@@ -5,10 +5,10 @@ export default function EducationList() {
   return (
     <div className="min-h-screen flex flex-col bg-white font-sans text-gray-800">
       
-      {/* Header Section */}
+      
       <header className="sticky top-0 flex justify-between items-center bg-[#00B4D8] px-8 py-5 shadow-md z-10">
         <div className="flex items-center gap-3">
-          {/* Profile Image - round and slightly larger */}
+          
           <Image src="/kath.jpg" alt="Logo" width={40} height={40} className="rounded-full" />
           <span className="text-2xl font-bold text-white">Angel Kathlene's Space</span>
         </div>
@@ -21,7 +21,7 @@ export default function EducationList() {
         </nav>
       </header>
 
-      {/* Main Content Section */}
+      
       <main className="flex-grow flex flex-col items-center justify-center py-12 px-6 bg-[#90E0EF]">
         
         <div className="bg-white p-10 md:p-14 rounded-[3rem] shadow-2xl max-w-2xl w-full border border-cyan-100">
@@ -30,7 +30,7 @@ export default function EducationList() {
           </h1>
           
           <ul className="space-y-8">
-            {/* Item 1: Primary Level */}
+           
             <li className="flex items-center gap-6 group p-4 hover:bg-cyan-50 rounded-xl transition">
               <div className="flex-shrink-0 w-16 h-16 bg-cyan-50 text-cyan-700 rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition">
                 <Image src="/primary.png" alt="Primary Level" width={40} height={40} />
@@ -41,7 +41,7 @@ export default function EducationList() {
               </div>
             </li>
 
-            {/* Item 2: Secondary Level */}
+            
             <li className="flex items-center gap-6 group p-4 hover:bg-cyan-50 rounded-xl transition">
               <div className="flex-shrink-0 w-16 h-16 bg-cyan-50 text-cyan-700 rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition">
                 <Image src="/secondary.png" alt="Secondary Level" width={40} height={40} />
@@ -52,7 +52,7 @@ export default function EducationList() {
               </div>
             </li>
 
-            {/* Item 3: Tertiary Level - CORRECTED */}
+           
             <li className="flex items-center gap-6 group p-4 hover:bg-cyan-50 rounded-xl transition">
               <div className="flex-shrink-0 w-16 h-16 bg-cyan-50 text-cyan-700 rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition">
                 <Image src="/tertiary.png" alt="Tertiary Level" width={40} height={40} />
@@ -66,7 +66,7 @@ export default function EducationList() {
         </div>
       </main>
 
-      {/* Footer Section */}
+      
       <footer className="bg-[#06b6d4] text-white text-center py-5 text-lg">
         &copy; 2025 Angel Kathlene's Space
       </footer>

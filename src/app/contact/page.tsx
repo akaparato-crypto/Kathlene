@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 
 const ContactPage = () => {
-  // 1. State for form inputs
+  
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -11,41 +11,38 @@ const ContactPage = () => {
     message: ''
   });
 
-  // 2. State for UI status (idle, loading, success)
+
   const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
   
-  // 3. State for clipboard feedback
+ 
   const [copied, setCopied] = useState('');
 
-  // Handle typing in inputs
+  
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  // Handle Form Submission (Simulated)
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('loading');
 
-    // Simulate a network request (2 seconds delay)
-    // In a real app, you would replace this with an API call (e.g., EmailJS or your backend)
+    
     setTimeout(() => {
       setStatus('success');
-      // Optional: Clear form data here if you want
+      
       setFormData({ name: '', phone: '', email: '', message: '' });
     }, 2000);
   };
 
-  // Handle "Copy to Clipboard"
+  
   const handleCopy = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
     setCopied(label);
-    // Hide the "Copied!" message after 2 seconds
+    
     setTimeout(() => setCopied(''), 2000);
   };
 
-  // Reset form to send another message
   const resetForm = () => {
     setStatus('idle');
   };
@@ -53,16 +50,16 @@ const ContactPage = () => {
   return (
     <main className="min-h-screen bg-slate-50 relative font-sans selection:bg-cyan-500 selection:text-white overflow-hidden">
       
-      {/* --- Background Decorative Blobs --- */}
+
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
         <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-cyan-200/40 rounded-full blur-3xl opacity-50 animate-pulse"></div>
         <div className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-blue-200/40 rounded-full blur-3xl opacity-50"></div>
       </div>
 
-      {/* --- Back to Home Button --- */}
+      
       <div className="absolute top-6 left-6 z-20">
         <button 
-          onClick={() => console.log("Navigate Home")} // Replace with your router logic, e.g., router.push('/')
+          onClick={() => console.log("Navigate Home")} 
           className="group flex items-center gap-2 px-5 py-2.5 bg-white/80 backdrop-blur-sm border border-slate-200 rounded-full text-slate-600 hover:text-cyan-700 hover:border-cyan-200 transition-all shadow-sm hover:shadow-md"
         >
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 group-hover:-translate-x-1 transition-transform">
@@ -72,16 +69,16 @@ const ContactPage = () => {
         </button>
       </div>
 
-      {/* --- Main Content Container --- */}
+      
       <div className="relative z-10 flex items-center justify-center min-h-screen p-4 md:p-8">
         
-        {/* Glass Card */}
+        
         <div className="bg-white/70 backdrop-blur-xl border border-white/50 rounded-[2rem] shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] flex flex-col lg:flex-row overflow-hidden max-w-[1200px] w-full min-h-[600px]">
 
-          {/* LEFT PANEL: Contact Info */}
+          
           <div className="w-full lg:w-5/12 bg-slate-900 text-white p-10 lg:p-14 flex flex-col justify-between relative overflow-hidden">
             
-            {/* Subtle Texture Overlay */}
+            
             <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0)', backgroundSize: '24px 24px' }}></div>
             
             <div className="relative z-10">
@@ -92,7 +89,7 @@ const ContactPage = () => {
 
               <div className="space-y-6">
                 
-                {/* Email Item (Clickable) */}
+                
                 <button 
                   onClick={() => handleCopy('kathlene@cbsua.edu.ph', 'email')}
                   className="w-full text-left group flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all cursor-pointer relative"
@@ -107,7 +104,7 @@ const ContactPage = () => {
                   {copied === 'email' && <span className="absolute right-4 text-xs text-green-400 font-bold animate-pulse">Copied!</span>}
                 </button>
 
-                {/* Phone Item (Clickable) */}
+               
                 <button 
                   onClick={() => handleCopy('0954-239-9259', 'phone')}
                   className="w-full text-left group flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all cursor-pointer relative"
@@ -125,27 +122,27 @@ const ContactPage = () => {
               </div>
             </div>
 
-            {/* Footer / Socials */}
+            
             <div className="relative z-10 mt-12">
                <h3 className="text-xs font-bold tracking-wider mb-4 opacity-50 uppercase">Follow Me</h3>
                <div className="flex gap-4">
                   <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-cyan-500 hover:text-white transition-all text-slate-300">
-                    {/* Facebook Icon */}
+                    
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
                   </a>
                   <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-cyan-500 hover:text-white transition-all text-slate-300">
-                    {/* Instagram Icon */}
+                    
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                   </a>
                </div>
             </div>
           </div>
 
-          {/* RIGHT PANEL: Form or Success State */}
+          
           <div className="w-full lg:w-7/12 p-10 lg:p-16 flex flex-col justify-center bg-white relative">
             
             {status === 'success' ? (
-              // --- SUCCESS VIEW ---
+              
               <div className="flex flex-col items-center justify-center text-center h-full animate-[fadeIn_0.5s_ease-out]">
                 <div className="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-6 animate-[bounce_1s_infinite]">
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-12 h-12 text-green-500">
@@ -163,11 +160,11 @@ const ContactPage = () => {
                 </button>
               </div>
             ) : (
-              // --- FORM VIEW ---
+              
               <form onSubmit={handleSubmit} className="space-y-8 w-full">
                  <h2 className="text-2xl font-bold text-slate-800">Send a Message</h2>
                 
-                {/* Name & Phone Grid */}
+                
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="relative group">
                     <input
@@ -201,7 +198,7 @@ const ContactPage = () => {
                   </div>
                 </div>
 
-                {/* Email Input */}
+                
                 <div className="relative group">
                   <input
                     type="email"
@@ -218,7 +215,7 @@ const ContactPage = () => {
                   </label>
                 </div>
 
-                {/* Message Input */}
+                
                 <div className="relative group">
                   <textarea
                     name="message"
@@ -235,7 +232,7 @@ const ContactPage = () => {
                   </label>
                 </div>
 
-                {/* Submit Button */}
+               
                 <button
                   type="submit"
                   disabled={status === 'loading'}
